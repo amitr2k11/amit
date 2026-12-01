@@ -20,7 +20,7 @@
 ## 🌐 Live Demo
 
 * 🌍 **Portfolio Website:**
-  👉 [https://amitr2k11.github.io/](https://amitr2k11.github.io/)
+  👉 [https://amitr2k11.github.io/](https://amitr2k11.github.io/amit/)
 
 * 🤖 **AI Chatbot (Backend via Cloudflare Tunnel)**
   Dynamically answers questions about my experience using RAG.
