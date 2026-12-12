@@ -930,61 +930,95 @@ The project demonstrates hands-on experience with LLM applications, embeddings, 
   </div>
 </div>
 
+
 <!-- CHATBOT SCRIPT -->
 <script>
 const chatBox = document.getElementById("chat-messages");
 const input = document.getElementById("chat-input");
 
-function typeText(element, text, speed = 15) {
-  element.textContent = "";
-  let i = 0;
-  const interval = setInterval(() => {
-    element.textContent += text.charAt(i);
-    i++;
-    if (i >= text.length) clearInterval(interval);
-  }, speed);
-}
+const API_URL = "https://country-gis-oecd-traveling.trycloudflare.com/chat";
 
-function appendMessage(sender, text, isBot = false) {
-  const msg = document.createElement("div");
-  msg.innerHTML = `<b>${sender}:</b> `;
-  chatBox.appendChild(msg);
+let isSending = false;
 
-  if (isBot) {
-    const span = document.createElement("span");
-    msg.appendChild(span);
-    typeText(span, text);
-  } else {
-    msg.innerHTML += text;
-  }
+function appendMessage(sender, text) {
+    const msg = document.createElement("div");
 
-  chatBox.scrollTop = chatBox.scrollHeight;
+    const label = document.createElement("b");
+    label.textContent = sender + ": ";
+
+    const content = document.createElement("span");
+    content.textContent = text;
+
+    msg.appendChild(label);
+    msg.appendChild(content);
+
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    return content;
 }
 
 async function sendMessage() {
-  const userMsg = input.value.trim();
-  if (!userMsg) return;
 
-  appendMessage("You", userMsg);
-  input.value = "";
+    const userMsg = input.value.trim();
 
-  const response = await fetch(
-    "https://translator-forge-pencil-levy.trycloudflare.com/chat",
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: userMsg })
+    if (!userMsg || isSending) return;
+
+    appendMessage("You", userMsg);
+    input.value = "";
+
+    isSending = true;
+
+    const loading = appendMessage("Amit AI", "Thinking...");
+
+    try {
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: userMsg
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Server error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        loading.textContent = data.answer;
+
+    } catch (error) {
+
+        console.error(error);
+
+        loading.textContent =
+            "Sorry, AI assistant is temporarily unavailable.";
+
+    } finally {
+
+        isSending = false;
+        chatBox.scrollTop = chatBox.scrollHeight;
+
     }
-  );
-
-  const data = await response.json();
-  appendMessage("Bot", data.answer, true);
 }
 
 function sendPreset(text) {
-  input.value = text;
-  sendMessage();
+    input.value = text;
+    sendMessage();
 }
+
+input.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        event.preventDefault();
+        sendMessage();
+    }
+
+});
 </script>
 
 </div>
