@@ -882,31 +882,81 @@ The project demonstrates hands-on experience with LLM applications, embeddings, 
 /* MOBILE RESPONSIVE FIX */
 /* ============================= */
 
-@media (max-width: 768px) {
+
+/* Mobile chatbot layout fix */
+@media screen and (max-width: 768px) {
 
   #chatbot {
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed;
     width: 92%;
+    height: 70dvh;
+    max-height: 75dvh;
     right: 4%;
     bottom: 15px;
-    max-height: 75vh;
-  }
-
-  #chat-messages {
-    height: 45vh;
+    overflow: hidden;
+    z-index: 99999;
+    box-sizing: border-box;
   }
 
   #chat-header {
-    font-size: 16px;
-    padding: 12px;
+    flex: 0 0 auto;
+  }
+
+  #chat-messages {
+    flex: 1 1 auto !important;
+    min-height: 0;
+    height: auto !important;
+    overflow-y: auto;
+  }
+
+  #chat-presets {
+    flex: 0 0 auto;
+    padding: 6px !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  #chat-presets button {
+    font-size: 12px;
+    padding: 7px;
+  }
+
+  #chat-input-area {
+    display: flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    background: #111;
+    position: relative;
+    z-index: 100000;
   }
 
   #chat-input {
-    font-size: 14px;
+    display: block !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 0;
+    height: 42px;
+    box-sizing: border-box;
+    font-size: 16px !important;
+    padding: 10px;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto;
   }
 
-  #chatbot button {
-    font-size: 12px;
-    padding: 6px 8px;
+  #chat-send {
+    display: block !important;
+    flex: 0 0 auto;
+    min-width: 55px;
+    padding: 10px;
+    font-size: 13px;
   }
 }
 
@@ -918,7 +968,7 @@ The project demonstrates hands-on experience with LLM applications, embeddings, 
 
   <div id="chat-messages"></div>
 
-  <div style="padding:8px;">
+  <div id="chat-presets" style="padding:8px;">
     <button onclick="sendPreset('Who is Amit Ranjan?')">Who is Amit?</button>
     <button onclick="sendPreset('Which company does Amit work for?')">Company</button>
     <button onclick="sendPreset('What experience does Amit have?')">Experience</button>
@@ -926,7 +976,10 @@ The project demonstrates hands-on experience with LLM applications, embeddings, 
 
   <div id="chat-input-area">
     <input id="chat-input" placeholder="Ask about Amit..." />
-    <button onclick="sendMessage()">Send</button>
+
+    <button id="chat-send" onclick="sendMessage()">
+        Send
+  </button>
   </div>
 </div>
 
@@ -936,7 +989,7 @@ The project demonstrates hands-on experience with LLM applications, embeddings, 
 const chatBox = document.getElementById("chat-messages");
 const input = document.getElementById("chat-input");
 
-const API_URL = "https://country-gis-oecd-traveling.trycloudflare.com/chat";
+const API_URL = "https://carlo-whats-exceed-employers.trycloudflare.com/chat";
 
 let isSending = false;
 
