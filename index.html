@@ -989,7 +989,7 @@ The project demonstrates hands-on experience with LLM applications, embeddings, 
 const chatBox = document.getElementById("chat-messages");
 const input = document.getElementById("chat-input");
 
-const API_URL = " https://applicants-vids-mounted-urgent.trycloudflare.com/chat";
+const API_URL = "https://portfolio-chatbot-cloud.onrender.com/chat";
 
 let isSending = false;
 
@@ -1035,10 +1035,6 @@ async function sendMessage() {
                 question: userMsg
             })
         });
-
-        if (!response.ok) {
-            throw new Error("Server error: " + response.status);
-        }
 
         const data = await response.json();
 
