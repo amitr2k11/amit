@@ -1,210 +1,32 @@
-# 🚀 AI-Powered Portfolio Chatbot
+# Amit Ranjan | Product, Data & AI Portfolio
 
-### Retrieval-Augmented Generation (RAG) using FastAPI + Ollama
+[View portfolio](https://amitr2k11.github.io/amit/) · [LinkedIn](https://www.linkedin.com/in/amitrnjan/) · [AI assistant API](https://portfolio-chatbot-cloud.onrender.com/health)
 
-<p align="center">
+A recruiter-facing portfolio presenting product strategy, product ownership, product analytics and applied AI through professional experience and independent case studies.
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green?logo=fastapi)
-![LangChain](https://img.shields.io/badge/LangChain-RAG-purple)
-![FAISS](https://img.shields.io/badge/FAISS-VectorStore-orange)
-![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black)
-![Cloudflare](https://img.shields.io/badge/Cloudflare-Tunnel-F38020?logo=cloudflare)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Frontend-222?logo=github)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
+## Explore the portfolio
 
-</p>
+| Case study | Product decision |
+|---|---|
+| [E-commerce growth & retention](https://github.com/amitr2k11/ecommerce-growth-analytics) | Prioritize funnel and retention experiments |
+| [Cloud RAG assistant](https://github.com/amitr2k11/portfolio-chatbot-cloud) | Deliver a grounded recruiter self-service experience |
+| [Revenue forecasting](https://github.com/amitr2k11/ecommerce-revenue-forecast-dashboard) | Quantify backtest performance and planning uncertainty |
+| [Media workflow automation](https://github.com/amitr2k11/youtube-mixtape-automation) | Reduce repetitive media-processing steps |
 
----
+## Architecture
 
-## 🌐 Live Demo
+The website is a static HTML/CSS/JavaScript site served through GitHub Pages. The chat widget sends questions to the separate cloud FastAPI service. Its API is not hosted inside GitHub Pages; the cloud backend owns knowledge retrieval and Gemini credentials. Earlier [local RAG prototype](https://github.com/amitr2k11/RAG-Portfolio-Backend) and [Ollama API](https://github.com/amitr2k11/portfolio_chatbot_api) are distinct implementations.
 
-* 🌍 **Portfolio Website:**
-  👉 [https://amitr2k11.github.io/](https://amitr2k11.github.io/amit/)
-
-* 🤖 **AI Chatbot (Backend via Cloudflare Tunnel)**
-  Dynamically answers questions about my experience using RAG.
-
----
-
-## 🧠 Project Overview
-
-This project integrates a **Retrieval-Augmented Generation (RAG)** chatbot directly into my personal portfolio website.
-
-Instead of hardcoded responses, the chatbot:
-
-1. Splits knowledge from `profile.txt`
-2. Converts it into embeddings
-3. Stores them in FAISS vector database
-4. Retrieves relevant context
-5. Generates intelligent answers using a local LLM (phi3 / llama3)
-
-All powered locally — **no OpenAI API cost**.
-
----
-
-## 🏗️ Architecture
-
-```
-User (Frontend - GitHub Pages)
-        │
-        ▼
-JavaScript Fetch Request
-        │
-        ▼
-FastAPI Backend (/chat)
-        │
-        ▼
-FAISS Vector Store (RAG Retrieval)
-        │
-        ▼
-Ollama LLM (phi3 / llama3)
-        │
-        ▼
-Response → Typing Animation UI
-```
-
----
-
-## 🧩 Tech Stack
-
-### 🔹 Frontend
-
-* HTML
-* CSS
-* JavaScript
-* GitHub Pages
-
-### 🔹 Backend
-
-* FastAPI
-* LangChain
-* FAISS
-* Ollama (Local LLM)
-* Cloudflare Tunnel
-
-### 🔹 AI Models
-
-* `phi3` or `llama3` → Response generation
-* `nomic-embed-text` → Embeddings
-
----
-
-## 📁 Project Structure
-
-```
-amit.github.io/
-│
-├── index.html
-├── styles.css
-├── README.md
-│
-└── chatbot-backend/
-    ├── app.py
-    ├── requirements.txt
-    ├── Data/
-    │   └── profile.txt
-    └── .env (ignored)
-```
-
----
-
-## ⚙️ Local Setup
-
-### 1️⃣ Install Ollama
-
-Download:
-👉 [https://ollama.com/](https://ollama.com/)
-
-Pull required models:
+## Local review
 
 ```bash
-ollama pull phi3
-ollama pull nomic-embed-text
+git clone https://github.com/amitr2k11/amit.git
+cd amit
+python -m http.server 5500
 ```
 
----
+Open `http://localhost:5500`. Live chat requires the cloud service. For API downtime, use the portfolio FAQ.
 
-### 2️⃣ Run Backend
+## Publish
 
-```bash
-cd chatbot-backend
-pip install -r requirements.txt
-uvicorn app:app --reload
-```
-
-Runs at:
-
-```
-http://127.0.0.1:8000
-```
-
----
-
-### 3️⃣ Expose Backend (Cloudflare Tunnel)
-
-```bash
-cloudflared tunnel --url http://127.0.0.1:8000
-```
-
-Copy generated URL and update in:
-
-```js
-fetch("https://your-tunnel-url/chat")
-```
-
----
-
-## 🔐 Security
-
-* `.env` excluded via `.gitignore`
-* No API keys committed
-* GitHub secret scanning enabled
-* Fully local LLM (no external API dependency)
-
----
-
-## 🎯 Why This Project Is Impressive
-
-✔ End-to-end AI system
-✔ Real RAG implementation
-✔ Local LLM deployment
-✔ Production debugging (Git conflicts, secret scanning, tunnel setup)
-✔ Frontend + Backend integration
-✔ No paid API usage
-
-This demonstrates:
-
-* AI Engineering skills
-* Full-stack capability
-* Deployment understanding
-* Secure development practices
-
----
-
-## 🚀 Future Improvements
-
-* Persistent backend hosting (Railway / Render alternative)
-* Streaming token responses
-* Chat memory support
-* Admin dashboard for knowledge updates
-* SaaS-ready chatbot widget
-
----
-
-## 👨‍💻 About Me
-
-**Amit Ranjan**
-Product Consultant | AI Builder | Data-Driven Problem Solver
-
-🔗 LinkedIn:
-[https://www.linkedin.com/in/amitrnjan/](https://www.linkedin.com/in/amitrnjan/)
-
-🌐 Portfolio:
-[https://amitr2k11.github.io/](https://amitr2k11.github.io/amit/)
-
----
-
-## ⭐ If You Like This Project
-
-Give it a ⭐ on GitHub — it motivates further AI builds!
+GitHub Pages serves the existing configured branch. After changes, verify mobile/desktop layout, navigation, resume links, FAQ and a real chatbot question. The public assistant is an AI demonstration; responses should be checked against the portfolio and resume.
