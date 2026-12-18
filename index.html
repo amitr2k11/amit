@@ -792,6 +792,18 @@ const chatBox = document.getElementById("chat-messages");
 const input = document.getElementById("chat-input");
 const sendButton = document.getElementById("chat-send");
 const API_URL = "https://portfolio-chatbot-cloud.onrender.com/chat";
+const FAQ_FALLBACK = {
+    "What product management experience does Amit have?": "Amit is positioned primarily for data- and AI-driven product management. His experience includes discovery, PRDs, roadmap execution and backlog prioritisation, backed by SQL, Python, analytics dashboards, experimentation, funnel and cohort analysis. Analytics is a core differentiator within his product profile, not a replacement for product ownership.",
+    "What was Amit’s most recent role?": "Amit is available to join immediately for suitable permanent roles. He is open to locations and work modes across India. His most recent documented role was Product Consultant at Acoustic, ending in December 2025.",
+    "What product and AI projects has Amit built?": "His CV documents E-commerce Growth Analytics and a Sales Forecasting Engine. His portfolio work also includes an AI Business Intelligence Agent, a RAG-based Knowledge Assistant and this portfolio AI chatbot.",
+    "Who is Amit Ranjan?": "Amit Ranjan is a data- and AI-driven product professional with 4+ years of experience across B2B SaaS, MarTech and FleetTech and an MBA in Information Technology from IIIT Allahabad. His work combines product discovery, roadmap execution, AI-enabled features, product analytics and measurable customer and business outcomes."
+};
+function fallbackAnswer(question) {
+    const normalize = value => value.toLowerCase().replace(/[’']/g, "'").replace(/[?.!]+$/g, "").trim();
+    const entry = Object.entries(FAQ_FALLBACK).find(([key]) => normalize(key) === normalize(question));
+    return entry ? "Verified portfolio FAQ (AI service unavailable):\n" + entry[1] : "";
+}
+
 let isSending = false;
 
 function appendMessage(sender, text) {
@@ -820,7 +832,8 @@ async function sendMessage() {
     sendButton.disabled = true;
     const loading = appendMessage("Amit AI", "Retrieving relevant experience...");
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 90000);
+    const timeout = setTimeout(() => controller.abort(), 120000);
+    const statusTimer = setTimeout(() => { loading.textContent = "The cloud service may be waking up. Please wait..."; }, 12000);
     try {
         const response = await fetch(API_URL, {
             method: "POST",
@@ -830,7 +843,7 @@ async function sendMessage() {
         });
         if (!response.ok) {
             if (response.status === 429) {
-                loading.textContent = "The assistant is busy. Please try again shortly.";
+                loading.textContent = fallbackAnswer(userMsg) || "The assistant is busy. Please try again shortly.";
                 return;
             }
             throw new Error("Chat request failed: " + response.status);
@@ -839,13 +852,14 @@ async function sendMessage() {
         if (typeof data.answer !== "string" || !data.answer.trim()) {
             throw new Error("Invalid chatbot response");
         }
-        loading.textContent = data.answer;
+        loading.textContent = data.source === "verified_faq" ? "Verified portfolio FAQ (AI service unavailable):\n" + data.answer : data.answer;
     } catch (error) {
-        loading.textContent = error.name === "AbortError"
-          ? "The cloud service may be waking up. Please try again shortly, or visit the portfolio FAQ."
-          : "The AI service is temporarily unavailable. Please try again or visit the portfolio FAQ.";
+        loading.textContent = fallbackAnswer(userMsg) || (error.name === "AbortError"
+          ? "The cloud service is taking longer than expected. Please try again shortly, or visit the portfolio FAQ."
+          : "The AI service is temporarily unavailable. Please try again or visit the portfolio FAQ.");
     } finally {
         clearTimeout(timeout);
+        clearTimeout(statusTimer);
         isSending = false;
         sendButton.disabled = false;
         chatBox.scrollTop = chatBox.scrollHeight;
