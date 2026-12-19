@@ -56,3 +56,7 @@ Revision verification: all internal links, fragments, IDs, and inline JavaScript
 
 ## Three-view release
 Owner approved organizing the interactive studio as the landing page, the documentation snapshot under /product/, and the original technical portfolio under /data/. All original case and demo links are kept. The shared version selector works across all HTML pages; latest chatbot fallback is retained across homepages. Static validation passed on 18 HTML documents, including relative asset/document links, anchors, unique IDs, version navigation and inline JavaScript. Browser/API validation still needs a live smoke check after Pages deployment.
+
+
+## Resume synchronization — December 19, 2026
+Updated all three views and FAQ/fallback text using the newly supplied Product Manager CV. The rounded five-year experience summary includes KloudOne trainee experience (Feb–Jul 2021); independent projects from Jan 2026 are not employment. Rwazi is listed as Product Owner in this CV; Solera is Product Analyst (Jun 2022–Jan 2023). LocoNav dates are Aug 2021–May 2022; the portfolio retains the previously confirmed official designation Operation Associate, with business-analysis/product scope. B.E. dates corrected to 2013–2017. The public resume download was replaced with the updated PDF with Amit's approval. All PM artifacts remain labeled retrospective or conceptual; outcomes remain resume-reported.
