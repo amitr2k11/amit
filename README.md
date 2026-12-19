@@ -1,27 +1,15 @@
-# Amit Ranjan | Product Management Portfolio
+# Amit Ranjan | Product Management & Data Portfolio
 
-[Current live portfolio](https://amitr2k11.github.io/amit/) · [LinkedIn](https://www.linkedin.com/in/amitrnjan/)
+One GitHub Pages repository with three role-specific views:
 
-Product Manager, AI Product Manager and Data Product Owner positioning, with professional evidence and independent PM cases.
+- [Interactive Product Studio](https://amitr2k11.github.io/amit/) — main landing page for Product Manager, AI PM and Data Product Owner roles.
+- [Product Case Studies](https://amitr2k11.github.io/amit/product/) — detailed documentation, PRDs, stories, prioritization and roadmaps.
+- [Data & AI Projects](https://amitr2k11.github.io/amit/data/) — original portfolio, emphasizing technical work and independent projects.
 
-| Case | Focus |
-|---|---|
-| [Acoustic](acoustic.html) | AI campaign recommendations |
-| [Solera](solera.html) | Fleet driver workflows and backlog |
-| [Rwazi](rwazi.html) | Market intelligence and data quality |
-| [Growth analytics](growth.html) | Conversion and experimentation |
-| [Portfolio AI assistant](assistant.html) | Grounded AI experience |
-| [Forecast evaluation](forecast.html) | Data product reliability |
+Use the Portfolio views menu to switch between them. The original page assets are preserved in their respective directories. All three homepages use the existing cloud chatbot with FAQ fallback; the backend is unchanged. Professional metrics are resume-reported and prototype data is labeled synthetic or illustrative.
 
-Each case includes strategy, sample PRD, user stories and acceptance criteria, customer journey, prioritization, roadmap and KPI framework. Professional case evidence is resume-reported; documents are retrospective or conceptual and are not employer records. Independent results are repository-reported; no proposed outcome is described as realized.
+## Local preview
+Clone the repository and run `python -m http.server 5500` from the repository root. Open http://localhost:5500/, /product/ or /data/. Relative links are portable to GitHub Pages project hosting.
 
-## Review
-See [PM portfolio audit and review checklist](PM-PORTFOLIO-REVIEW.md) for sources, verification conflicts and release gates. Clone/check out the review branch, run `python -m http.server 5500` and open http://localhost:5500.
-
-## Architecture
-Static HTML/CSS served by GitHub Pages. Existing assistant widget calls the separate [cloud FastAPI service](https://github.com/amitr2k11/portfolio-chatbot-cloud); no backend changes. [FAQ](faq.html) remains available. Existing images and technical project links are retained. Do not merge or publish the review branch before approval.
-
-Original portfolio template attribution: [Colorlib](https://colorlib.com).
-
-## Interactive product decision studio
-Open the review homepage to explore three synthetic product workflows, the RICE and growth decision tools, role-specific recruiter paths, and the searchable case-artifact index. Prototype interactions run entirely in the browser; the existing chatbot remains the only cloud-backed feature.
+## Review and release
+See [the PM portfolio audit](PM-PORTFOLIO-REVIEW.md) for source caveats and review notes. Original template attribution: [Colorlib](https://colorlib.com).

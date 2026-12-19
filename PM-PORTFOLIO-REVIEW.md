@@ -52,3 +52,7 @@ The review branch must not be merged/deployed until Amit approves. No backend, R
 - Review branch only; do not merge without owner approval. Browser-based desktop/mobile QA and actual API testing remain release gates.
 
 Revision verification: all internal links, fragments, IDs, and inline JavaScript passed static checks across eight HTML pages. New JavaScript syntax and mocked DOM interaction tests passed for all three prototype flows, role lenses, RICE, growth calculator and artifact filtering. Browser rendering and real API smoke tests remain pending.
+
+
+## Three-view release
+Owner approved organizing the interactive studio as the landing page, the documentation snapshot under /product/, and the original technical portfolio under /data/. All original case and demo links are kept. The shared version selector works across all HTML pages; latest chatbot fallback is retained across homepages. Static validation passed on 18 HTML documents, including relative asset/document links, anchors, unique IDs, version navigation and inline JavaScript. Browser/API validation still needs a live smoke check after Pages deployment.
