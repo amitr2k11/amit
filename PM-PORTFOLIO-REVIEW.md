@@ -40,3 +40,15 @@ The review branch must not be merged/deployed until Amit approves. No backend, R
 - Static link and fragment validation passed on all eight HTML pages using the existing image assets and FAQ.
 - Inline chatbot JavaScript syntax check passed; original widget block and API endpoint were preserved verbatim.
 - Browser render and interactive smoke test could not run because the workspace lacks a working Chromium binary. Visual and real API tests remain release gates; no claim of live chat verification is made.
+
+
+## Interactive studio revision
+- Recruiter hiring lens (PM, AI PM, Data Product Owner) with relevant product evidence and case links.
+- Three local, original conceptual prototypes: campaign AI/reliability, fleet constraint handling, data-quality exception review.
+- Interactive RICE calculator and growth scenario simulator. All prototype data and scenario inputs are synthetic/illustrative; baseline funnel rates are repository-reported.
+- Searchable product artifact index, case reading progress, responsive styling and reduced-motion support.
+- Merged the latest main chatbot block (including 120-second timeout, cold-start guidance and FAQ fallback) verbatim into the redesigned home; no backend or API key changes.
+- Preserve existing CV-backed claims and detailed case pages, no published Figma or Notion assets created, no employer-system replica.
+- Review branch only; do not merge without owner approval. Browser-based desktop/mobile QA and actual API testing remain release gates.
+
+Revision verification: all internal links, fragments, IDs, and inline JavaScript passed static checks across eight HTML pages. New JavaScript syntax and mocked DOM interaction tests passed for all three prototype flows, role lenses, RICE, growth calculator and artifact filtering. Browser rendering and real API smoke tests remain pending.

@@ -22,3 +22,6 @@ See [PM portfolio audit and review checklist](PM-PORTFOLIO-REVIEW.md) for source
 Static HTML/CSS served by GitHub Pages. Existing assistant widget calls the separate [cloud FastAPI service](https://github.com/amitr2k11/portfolio-chatbot-cloud); no backend changes. [FAQ](faq.html) remains available. Existing images and technical project links are retained. Do not merge or publish the review branch before approval.
 
 Original portfolio template attribution: [Colorlib](https://colorlib.com).
+
+## Interactive product decision studio
+Open the review homepage to explore three synthetic product workflows, the RICE and growth decision tools, role-specific recruiter paths, and the searchable case-artifact index. Prototype interactions run entirely in the browser; the existing chatbot remains the only cloud-backed feature.
