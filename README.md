@@ -1,32 +1,15 @@
-# Amit Ranjan | Product, Data & AI Portfolio
+# Amit Ranjan | Product Management & Data Portfolio
 
-[View portfolio](https://amitr2k11.github.io/amit/) · [LinkedIn](https://www.linkedin.com/in/amitrnjan/) · [AI assistant API](https://portfolio-chatbot-cloud.onrender.com/health)
+One GitHub Pages repository with three role-specific views:
 
-A recruiter-facing portfolio presenting product strategy, product ownership, product analytics and applied AI through professional experience and independent case studies.
+- [Interactive Product Studio](https://amitr2k11.github.io/amit/) — main landing page for Product Manager, AI PM and Data Product Owner roles.
+- [Product Case Studies](https://amitr2k11.github.io/amit/product/) — detailed documentation, PRDs, stories, prioritization and roadmaps.
+- [Data & AI Projects](https://amitr2k11.github.io/amit/data/) — original portfolio, emphasizing technical work and independent projects.
 
-## Explore the portfolio
+Use the Portfolio views menu to switch between them. The original page assets are preserved in their respective directories. All three homepages use the existing cloud chatbot with FAQ fallback; the backend is unchanged. Professional metrics are resume-reported and prototype data is labeled synthetic or illustrative.
 
-| Case study | Product decision |
-|---|---|
-| [E-commerce growth & retention](https://github.com/amitr2k11/ecommerce-growth-analytics) | Prioritize funnel and retention experiments |
-| [Cloud RAG assistant](https://github.com/amitr2k11/portfolio-chatbot-cloud) | Deliver a grounded recruiter self-service experience |
-| [Revenue forecasting](https://github.com/amitr2k11/ecommerce-revenue-forecast-dashboard) | Quantify backtest performance and planning uncertainty |
-| [Media workflow automation](https://github.com/amitr2k11/youtube-mixtape-automation) | Reduce repetitive media-processing steps |
+## Local preview
+Clone the repository and run `python -m http.server 5500` from the repository root. Open http://localhost:5500/, /product/ or /data/. Relative links are portable to GitHub Pages project hosting.
 
-## Architecture
-
-The website is a static HTML/CSS/JavaScript site served through GitHub Pages. The chat widget sends questions to the separate cloud FastAPI service. Its API is not hosted inside GitHub Pages; the cloud backend owns knowledge retrieval and Gemini credentials. Earlier [local RAG prototype](https://github.com/amitr2k11/RAG-Portfolio-Backend) and [Ollama API](https://github.com/amitr2k11/portfolio_chatbot_api) are distinct implementations.
-
-## Local review
-
-```bash
-git clone https://github.com/amitr2k11/amit.git
-cd amit
-python -m http.server 5500
-```
-
-Open `http://localhost:5500`. Live chat requires the cloud service. For API downtime, use the portfolio FAQ.
-
-## Publish
-
-GitHub Pages serves the existing configured branch. After changes, verify mobile/desktop layout, navigation, resume links, FAQ and a real chatbot question. The public assistant is an AI demonstration; responses should be checked against the portfolio and resume.
+## Review and release
+See [the PM portfolio audit](PM-PORTFOLIO-REVIEW.md) for source caveats and review notes. Original template attribution: [Colorlib](https://colorlib.com).
