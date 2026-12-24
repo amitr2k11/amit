@@ -1,6 +1,6 @@
 # Amit Ranjan — Product Mission Control (review branch)
 
-This is the proposed new portfolio home. **Do not merge/deploy until Amit approves.** Read [MISSION-CONTROL-REVIEW.md](MISSION-CONTROL-REVIEW.md) for scope, local preview and QA results.
+This is the proposed new outcome-led personal brand and interactive portfolio home. **Do not merge/deploy until Amit approves.** Read [MISSION-CONTROL-REVIEW.md](MISSION-CONTROL-REVIEW.md) for scope, local preview and QA results.
 
 - `index.html`: new Mission Control homepage.
 - `studio-legacy.html`: unchanged previous homepage.

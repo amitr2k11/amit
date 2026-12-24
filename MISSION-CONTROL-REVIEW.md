@@ -36,3 +36,9 @@ The local matcher is a curated capability-taxon demonstration, not a candidate s
 3. Test the real public assistant and requested AI commentary; check origin/CORS and fallback.
 4. Verify that the public portfolio remains on its existing deployment.
 5. Merge only after explicit approval.
+
+## Personal brand refinement — 24 December 2026
+
+The proposed landing page is now explicitly branded **Amit Ranjan — Product · Data · AI**, with a name-led hero, the original authentic portrait, outcome-first case stories, a four-stage product operating model linked to actual PM artifacts, and direct email/LinkedIn contact. This is an original interpretation of the reference portfolios' strongest attributes (clear metrics, enterprise documentation, interactive storytelling and commercial positioning), not a copy of their layouts or work. An editable four-page Canva brand/recruiter deck was created separately in Amit's Canva account using the same navy, ivory, lime and cyan identity; it is not embedded in the public site or included in Git. No unverifiable social proof, booking availability, experience or outcomes were added. Existing professional claims retain their resume-reported status and synthetic projects remain labeled.
+
+QA: 32 deterministic interaction checks passed; no duplicate HTML IDs or missing same-page anchors; JS parses successfully. The existing chatbot markup and script are unchanged. Browser rendering and live chatbot/AI endpoint behavior still need a real browser review before publishing. The review branch remains isolated; the live GitHub Pages branch is not changed.
